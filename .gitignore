@@ -1,2 +1,11 @@
-# Visual Studio Code
-.vscode/*
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.venv/
+venv/
