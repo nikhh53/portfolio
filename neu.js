@@ -52,6 +52,7 @@ const words = [...aboutText.querySelectorAll('.word')];
 const projects = $('#projects');
 const track = $('#track');
 const projectCount = track.children.length;
+const projectIndexes = [...track.querySelectorAll('.project-index')];
 
 function sizeProjects() {
     projects.style.height = `${track.scrollWidth - window.innerWidth + window.innerHeight}px`;
@@ -76,7 +77,6 @@ function update() {
     const heroShift = clamp(scrollY / viewport);
     $('#surname').style.transform = `translateX(${-heroShift * 18}vw)`;
     $('#portrait').style.transform = `translateY(${heroShift * 14}vh) scale(${1 + heroShift * 0.08})`;
-    $('#blob').style.transform = `translateY(${-heroShift * 10}vh) rotate(${heroShift * 40}deg)`;
     $('#orb-warm').style.transform = `translateY(${scrollY * 0.12}px)`;
     $('#orb-cool').style.transform = `translateY(${-scrollY * 0.08}px)`;
 
@@ -90,7 +90,8 @@ function update() {
     track.style.transform = `translateX(${-projectProgress * (track.scrollWidth - window.innerWidth)}px)`;
     $('#project-bar').style.width = `${projectProgress * 100}%`;
     const current = Math.min(projectCount, 1 + Math.floor(projectProgress * (projectCount - 0.001)));
-    $('#project-nr').textContent = `0${current} / 0${projectCount}`;
+    [...$('#project-nr').children].forEach((item, index) => item.classList.toggle('on', index + 1 === current));
+    projectIndexes.forEach((item, index) => item.classList.toggle('on', index + 1 === current));
 
     const maxShift = window.innerWidth * MARQUEE_MAX_SHIFT;
     const skillsShift = Math.max(-maxShift, Math.min(maxShift, (scrollY - pageTop($('.skills')) + viewport / 2) * MARQUEE_SPEED));

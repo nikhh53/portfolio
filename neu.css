@@ -102,18 +102,6 @@ nav a {
     z-index: 1;
 }
 
-.hero .blob {
-    position: absolute;
-    right: 9vw;
-    bottom: -12vh;
-    width: min(58vh,48vw);
-    aspect-ratio: 1;
-    border-radius: 46% 54% 50% 50%/55% 45% 55% 45%;
-    background: var(--amber);
-    z-index: 0;
-    will-change: transform;
-}
-
 .hero img {
     position: absolute;
     right: 5vw;
@@ -202,32 +190,6 @@ nav a {
     opacity: 1;
 }
 
-.nums {
-    margin-top: 14vh;
-    position: relative;
-    height: 60vh;
-}
-
-.nums div {
-    position: absolute;
-}
-
-.nums b {
-    display: block;
-    font-size: min(9vw,120px);
-    line-height: .9;
-    font-weight: 900;
-    color: var(--amber);
-    letter-spacing: -.05em;
-}
-
-.nums span {
-    font-size: 15px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    opacity: .8;
-}
-
 /* Projekte */ .projects {
     position: relative;
     background: linear-gradient(var(--slate),var(--sand) 18vh);
@@ -278,8 +240,15 @@ nav a {
     color: transparent;
     -webkit-text-stroke: 2px var(--ink);
     opacity: .5;
+    transition: color .4s, opacity .4s, -webkit-text-stroke-color .4s;
     grid-column: 1/-1;
     margin-bottom: 1vh;
+}
+
+.project .project-index.on {
+    color: var(--amber);
+    -webkit-text-stroke-color: var(--amber);
+    opacity: 1;
 }
 
 .project h3 {
@@ -504,10 +473,6 @@ nav a {
         height: 40vh;
         right: -10vw;
     }
-    .hero .blob {
-        width: 70vw;
-        right: -10vw;
-    }
     .hero .intro {
         top: 36%;
         bottom: auto;
@@ -553,9 +518,6 @@ nav a {
     }
     .contact h2 {
         font-size: 19vw;
-    }
-    .nums {
-        height: 70vh;
     }
 }
 
@@ -757,6 +719,27 @@ body:before {
     letter-spacing: .2em;
     color: var(--m);
     z-index: 3;
+}
+
+#project-nr {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#project-nr li {
+    padding: 4px 10px;
+    border: 1px solid #ffffff33;
+    border-radius: 99px;
+    transition: background .3s, color .3s, border-color .3s;
+}
+
+#project-nr li.on {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #1b2236;
 }
 
 .project-progress div {
