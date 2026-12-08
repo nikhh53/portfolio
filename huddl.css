@@ -1,0 +1,242 @@
+/* Projektseite Huddl: baut auf neu.css (Farben, Navigation, Galerie) auf */
+nav .back {
+    margin: 0 auto 0 0;
+    font-weight: 600;
+}
+
+.doc {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 5vw 14vh;
+}
+
+.doc-head {
+    padding: 22vh 0 10vh;
+}
+
+.doc-head h1 {
+    font-size: clamp(64px,14vw,170px);
+    line-height: .9;
+    letter-spacing: -.05em;
+    font-weight: 900;
+}
+
+.doc-head .lead {
+    max-width: 640px;
+    margin-top: 4vh;
+    font-size: 20px;
+    color: var(--m);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 1px;
+    margin-top: 7vh;
+    background: #ffffff22;
+    border: 1px solid #ffffff22;
+}
+
+.facts div {
+    padding: 18px 22px;
+    background: #232b45;
+}
+
+.facts dt {
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--blue);
+    margin-bottom: 4px;
+}
+
+.facts dd {
+    font-size: 15px;
+}
+
+.doc section {
+    padding: 9vh 0;
+    border-top: 1px solid #ffffff1f;
+}
+
+.doc h2 {
+    font-size: clamp(32px,5vw,52px);
+    line-height: 1.05;
+    letter-spacing: -.03em;
+    margin-bottom: 4vh;
+}
+
+.doc h3 {
+    margin: 4vh 0 8px;
+    color: var(--amber);
+    font-size: 18px;
+}
+
+.doc p,
+.doc li {
+    max-width: 680px;
+    color: #d6d3cb;
+}
+
+.doc p + p {
+    margin-top: 14px;
+}
+
+.doc ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+}
+
+.doc code {
+    font: .88em ui-monospace,Consolas,monospace;
+    background: #ffffff14;
+    border-radius: 6px;
+    padding: 1px 6px;
+}
+
+.doc ul + p {
+    margin-top: 3vh;
+}
+
+.doc h3 + pre {
+    margin-top: 2vh;
+}
+
+.doc pre {
+    margin-top: 4vh;
+    padding: 20px 22px;
+    overflow-x: auto;
+    background: #0f1320;
+    border: 1px solid #ffffff1a;
+    border-radius: 16px;
+    box-shadow: 0 24px 50px #00000055;
+}
+
+.doc pre code {
+    background: none;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #c9f0d6;
+}
+
+.doc pre .c {
+    color: #7d869c;
+}
+
+.doc figure {
+    margin-top: 5vh;
+}
+
+.doc figure + p {
+    margin-top: 4vh;
+}
+
+.doc figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--m);
+}
+
+.diagram {
+    width: 100%;
+    height: auto;
+    padding: 18px;
+    background: #ffffff0a;
+    border: 1px solid #ffffff1a;
+    border-radius: 16px;
+}
+
+.diagram text {
+    fill: var(--ink);
+    font: 13px system-ui,sans-serif;
+}
+
+.diagram .t {
+    font-weight: 700;
+    fill: var(--amber);
+}
+
+.diagram .s {
+    fill: var(--m);
+    font-size: 11.5px;
+}
+
+.diagram rect {
+    fill: #232b45;
+    stroke: #ffffff33;
+}
+
+.diagram .hl rect {
+    stroke: var(--amber);
+}
+
+.diagram line,
+.diagram path {
+    stroke: var(--blue);
+    stroke-opacity: .7;
+    fill: none;
+}
+
+.demo-shots {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+    margin-top: 4vh;
+}
+
+.demo-shots button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+}
+
+.demo-shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px #00000066;
+    transition: transform .3s;
+}
+
+.demo-shots button:hover img {
+    transform: translateY(-6px);
+}
+
+.back-bottom {
+    margin-top: 8vh;
+}
+
+.back-bottom a {
+    color: var(--amber);
+}
+
+@media(max-width:800px) {
+    nav a:not(.back) {
+        display: none;
+    }
+
+    .facts {
+        grid-template-columns: 1fr;
+    }
+
+    .demo-shots {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .doc-head {
+        padding: 18vh 0 7vh;
+    }
+}
+
+@media(max-width:800px) {
+    .doc figure {
+        overflow-x: auto;
+    }
+
+    .diagram {
+        min-width: 620px;
+    }
+}

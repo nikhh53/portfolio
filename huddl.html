@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projektbeschreibung Huddl: private Familien-App mit TypeScript, React und PostgreSQL. Aufbau, Datenbankmodell, Anmeldung mit Passkeys und Rechte.">
+    <title>Huddl | Projektbeschreibung | Niklas Bakowsky</title>
+    <link rel="stylesheet" href="neu.css?v=20261116">
+    <link rel="stylesheet" href="huddl.css?v=20261208">
+</head>
+<body>
+    <div id="progress"></div>
+    <div class="orb orb-warm" id="orb-warm"></div>
+    <div class="orb orb-cool" id="orb-cool"></div>
+
+    <nav>
+        <div>
+            <a class="back" href="index.html#projects">← Portfolio</a>
+            <a href="#ziel">Ziel</a>
+            <a href="#architektur">Architektur</a>
+            <a href="#datenbank">Datenbank</a>
+            <a href="#rechte">Rechte</a>
+            <a href="#loesungen">Lösungen</a>
+            <a href="#demo">Demo</a>
+        </div>
+    </nav>
+
+    <main class="doc">
+        <header class="doc-head">
+            <div class="label">PROJEKTBESCHREIBUNG</div>
+            <h1>Huddl</h1>
+            <p class="lead">Eine private Familien-App, in der Kalender, Chat, Einkaufslisten, Aufgaben und Stammbaum an einem Ort liegen. Die Rechte für Eltern, Kinder und Gäste prüft der Server.</p>
+            <div class="tags"><i>TypeScript</i><i>React</i><i>PostgreSQL</i><i>Docker</i><i>Passkeys</i></div>
+            <dl class="facts">
+                <div><dt>ROLLE</dt><dd>Ziel, Aufbau, Prüfung und Betrieb</dd></div>
+                <div><dt>STAND</dt><dd>Pilotbetrieb auf meinem eigenen Server</dd></div>
+                <div><dt>UMFANG</dt><dd>62 Migrationen, über 100 automatische Tests</dd></div>
+            </dl>
+        </header>
+
+        <section id="ziel">
+            <div class="label">01 / AUSGANGSPROBLEM UND ZIELSETZUNG</div>
+            <h2>Eine App statt vieler</h2>
+            <p>Familien organisieren sich oft über mehrere Apps: Der Chat läuft in einem Messenger, die Einkaufsliste in einer zweiten App, Termine in einer dritten. Bei Kindern kommt dazu, dass große Messenger sie mit Fremden zusammenbringen können.</p>
+            <p>Huddl soll das an einem Ort lösen, mit klaren Grenzen für Kinder und ohne laufende Kosten.</p>
+            <h3>Ziele</h3>
+            <ul>
+                <li>Kalender, Chats, Einkauf, Essensplan, Aufgaben mit Punkten, Wunschlisten, Stammbaum, Fotoalben und Notfallkarte in einer App.</li>
+                <li>Kinder erreichen niemanden außerhalb des Familienkreises. Gäste sehen nur, wozu sie eingeladen wurden, und verlieren den Zugang zum Ablaufdatum.</li>
+                <li>Keine Passwörter. Die Anmeldung läuft über Passkeys (Fingerabdruck, Gesicht oder Geräte-PIN).</li>
+                <li>Keine laufenden Kosten: kein KI-Anbieter, kein Mailversand, kein App-Store. Huddl ist eine Web-App (PWA), die sich auf dem Handy installieren lässt.</li>
+            </ul>
+        </section>
+
+        <section id="architektur">
+            <div class="label">02 / ARCHITEKTUR UND TECHNOLOGIEN</div>
+            <h2>Schlanker Server, eine Datenbank</h2>
+            <figure>
+                <svg class="diagram" viewBox="0 0 760 190" role="img" aria-label="Architektur: Browser mit React-App, Server mit Node.js, PostgreSQL">
+                    <rect x="10" y="40" width="200" height="110" rx="14"/>
+                    <text class="t" x="28" y="68">Browser (PWA)</text>
+                    <text class="s" x="28" y="92">React, Vite</text>
+                    <text class="s" x="28" y="110">Service Worker (Offline)</text>
+                    <text class="s" x="28" y="128">Web-Push</text>
+                    <rect x="280" y="40" width="200" height="110" rx="14" class="hl"/>
+                    <text class="t" x="298" y="68">Server</text>
+                    <text class="s" x="298" y="92">Node.js, TypeScript, node:http</text>
+                    <text class="s" x="298" y="110">Rechte je Modul, Zod-Prüfung</text>
+                    <text class="s" x="298" y="128">Server-Sent Events</text>
+                    <rect x="550" y="40" width="200" height="110" rx="14"/>
+                    <text class="t" x="568" y="68">PostgreSQL</text>
+                    <text class="s" x="568" y="92">62 Migrationen</text>
+                    <text class="s" x="568" y="110">laufen beim Start</text>
+                    <text class="s" x="568" y="128">nächtliche Sicherung</text>
+                    <line x1="210" y1="85" x2="280" y2="85"/>
+                    <line x1="210" y1="115" x2="280" y2="115"/>
+                    <line x1="480" y1="95" x2="550" y2="95"/>
+                    <text class="s" x="228" y="78">/api</text>
+                    <text class="s" x="232" y="134">SSE</text>
+                </svg>
+                <figcaption>Der Browser spricht nur mit dem Server. Die Datenbank ist von außen nicht erreichbar.</figcaption>
+            </figure>
+            <h3>Server</h3>
+            <p>Node.js mit TypeScript und dem eingebauten <code>node:http</code>, bewusst ohne Web-Framework. Eingaben prüft Zod, die Datenbank spricht <code>pg</code> direkt mit SQL. Die Abhängigkeiten sind <code>pg</code>, <code>zod</code>, <code>pino</code> und SimpleWebAuthn.</p>
+            <h3>Web-App</h3>
+            <p>React mit Vite, aufgeteilt in die Bereiche Start, Chats, Planen, Familie und Einstellungen. Ein Service Worker zeigt ohne Netz den letzten Stand. Neuerungen erscheinen einmalig als „Neu in Huddl“.</p>
+            <h3>Betrieb</h3>
+            <p>Docker Compose auf meinem Linux-Server, davor Apache als Reverse Proxy mit Zertifikat. Die Datenbank wird nachts per <code>pg_dump</code> gesichert. Tests laufen mit <code>node:test</code> gegen eine eigene Test-Datenbank.</p>
+        </section>
+
+        <section id="datenbank">
+            <div class="label">03 / DATENBANKMODELL</div>
+            <h2>Familienkreis, Haushalte, Personen</h2>
+            <p>Ein Familienkreis ist eine Familie und ist von allen anderen Familien getrennt. Darin gibt es Haushalte (wer zusammen wohnt). Die Rolle einer Person gilt je Familienkreis.</p>
+            <figure>
+                <svg class="diagram" viewBox="0 0 760 340" role="img" aria-label="Kernmodell: circles, circle_members, people, households, household_members, passkeys, invites">
+                    <g class="hl">
+                        <rect x="10" y="20" width="170" height="64" rx="12"/>
+                        <text class="t" x="26" y="48">circles</text>
+                        <text class="s" x="26" y="68">Familienkreis</text>
+                    </g>
+                    <rect x="295" y="20" width="180" height="64" rx="12"/>
+                    <text class="t" x="311" y="48">circle_members</text>
+                    <text class="s" x="311" y="68">Rolle je Kreis, Ablaufdatum</text>
+                    <g class="hl">
+                        <rect x="590" y="20" width="160" height="64" rx="12"/>
+                        <text class="t" x="606" y="48">people</text>
+                        <text class="s" x="606" y="68">Person, Geburtstag</text>
+                    </g>
+                    <rect x="10" y="150" width="170" height="64" rx="12"/>
+                    <text class="t" x="26" y="178">households</text>
+                    <text class="s" x="26" y="198">gehört zu einem Kreis</text>
+                    <rect x="295" y="150" width="180" height="64" rx="12"/>
+                    <text class="t" x="311" y="178">household_members</text>
+                    <text class="s" x="311" y="198">n:m, Kind in 2 Haushalten</text>
+                    <rect x="10" y="260" width="170" height="64" rx="12"/>
+                    <text class="t" x="26" y="288">invites</text>
+                    <text class="s" x="26" y="308">Link, 6-stelliger Code</text>
+                    <rect x="520" y="250" width="230" height="74" rx="12"/>
+                    <text class="t" x="536" y="278">passkeys, sessions</text>
+                    <text class="s" x="536" y="298">login_tokens: nur Hashes</text>
+                    <text class="s" x="536" y="314">von Tokens in der Datenbank</text>
+                    <line x1="180" y1="52" x2="295" y2="52"/>
+                    <line x1="475" y1="52" x2="590" y2="52"/>
+                    <line x1="95" y1="84" x2="95" y2="150"/>
+                    <line x1="180" y1="182" x2="295" y2="182"/>
+                    <path d="M475 182 H640 V84"/>
+                    <line x1="95" y1="214" x2="95" y2="260"/>
+                    <line x1="710" y1="84" x2="710" y2="250"/>
+                </svg>
+                <figcaption>Kernmodell aus der ersten Migration. Die weiteren Tabellen (Kalender, Chats, Listen, Stammbaum, Alben und mehr) hängen an Familienkreis oder Person.</figcaption>
+            </figure>
+            <p>Die Datenbank wird nur über Migrationen verändert, <code>001_familienkreis.sql</code> bis heute. Sie laufen beim Start automatisch. Einschränkungen stehen direkt in der Datenbank, zum Beispiel erlaubte Rollen und die Länge von Namen, damit sie auch bei einem Fehler im Code gelten.</p>
+        </section>
+
+        <section id="rechte">
+            <div class="label">04 / AUTHENTIFIZIERUNG UND BERECHTIGUNGEN</div>
+            <h2>Der Server entscheidet</h2>
+            <h3>Anmeldung</h3>
+            <ul>
+                <li><b>Passkeys</b> nach WebAuthn statt Passwörtern. Gespeichert wird nur der öffentliche Schlüssel.</li>
+                <li><b>Einmal-Links</b> für den ersten Admin, Kinderkonten und neue Geräte (72 Stunden gültig, genau einmal nutzbar). Neue Geräte können sich auch per QR-Code anmelden.</li>
+                <li><b>Sitzungen</b> sind zufällige Tokens. In der Datenbank liegt nur der Hash, die Sitzung läuft nach 180 Tagen ab.</li>
+                <li><b>Einladungen</b> per Link oder 6-stelligem Code, 72 Stunden gültig und mit begrenzter Nutzungszahl. Die Versuche pro Code sind begrenzt.</li>
+            </ul>
+            <h3>Rollen</h3>
+            <ul>
+                <li><b>Admin</b> und <b>Elternteil</b> verwalten Familie, Haushalte und Kinderkonten.</li>
+                <li><b>Erwachsener</b> nutzt alle Bereiche. Ein Kinderkonto zählt ab 16 automatisch als Erwachsener.</li>
+                <li><b>Kind</b> erreicht nur Personen im Familienkreis. Kinder und Gäste können nicht im selben Chat sein.</li>
+                <li><b>Gast</b> hat ein Ablaufdatum und sieht nur, wozu er eingeladen wurde.</li>
+                <li><b>Huddl-Team</b> lädt neue Familien ein, hat aber keinen Zugriff auf Chats und Inhalte.</li>
+            </ul>
+            <p>Die Oberfläche blendet nur aus, was jemand nicht darf. Geprüft wird in jedem Server-Modul (<code>family.ts</code>, <code>chats.ts</code>, <code>shopping.ts</code>, <code>calendar.ts</code> und weitere) über den angemeldeten Akteur und seine Rolle im jeweiligen Familienkreis.</p>
+        </section>
+
+        <section id="loesungen">
+            <div class="label">05 / HERAUSFORDERUNGEN UND LÖSUNGEN</div>
+            <h2>Was schwieriger war als gedacht</h2>
+            <h3>Patchwork-Familien</h3>
+            <p>Ein Kind kann in zwei Haushalten leben. Eine Spalte „Haushalt“ an der Person hätte das nicht abgebildet, deshalb ist die Zuordnung eine eigene n:m-Tabelle.</p>
+            <h3>Wann ist jemand 16?</h3>
+            <p>Ab 16 zählt ein Kinderkonto als Erwachsener, ohne dass jemand die Rolle ändern muss. Der Geburtstag beginnt um Mitternacht deutscher Zeit, nicht um 1 oder 2 Uhr (UTC). Die Rechnung gibt es einmal in TypeScript und einmal als SQL-Ausdruck, damit Abfragen und Anzeige dasselbe sagen.</p>
+            <h3>Einmal-Links nur einmal</h3>
+            <p>Erst prüfen und danach markieren würde zwei gleichzeitige Aufrufe durchlassen. Der Link wird deshalb in einer einzigen Abfrage verbraucht.</p>
+            <h3>Ohne Netz</h3>
+            <p>Einkaufen passiert oft im Supermarkt ohne guten Empfang. Der Service Worker zeigt den letzten Stand. Einträge auf der Einkaufsliste und Chatnachrichten merkt sich das Gerät und trägt sie nach. Nur Änderungen, die später noch eindeutig sind, kommen in diese Warteschlange. Lehnt der Server eine ab, etwa weil der Eintrag gelöscht wurde, wird das angezeigt.</p>
+            <h3>Live-Aktualisierung</h3>
+            <p>Änderungen erscheinen bei allen Familienmitgliedern ohne Neuladen. Dafür nutzt Huddl Server-Sent Events, je Familienkreis und je Person ein Kanal.</p>
+            <h3>Offene Punkte</h3>
+            <p>Die Begrenzung von Anfragen liegt im Speicher und passt damit nur zu einem Server-Prozess. Für den Pilotbetrieb reicht das, bei mehreren Prozessen müsste sie in die Datenbank oder in einen gemeinsamen Speicher wandern.</p>
+        </section>
+
+        <section id="demo">
+            <div class="label">06 / SCREENSHOTS UND TECHNISCHE DEMONSTRATIONEN</div>
+            <h2>So sieht es aus</h2>
+            <p>Die Screenshots zeigen erfundene Demo-Daten und lassen sich antippen.</p>
+            <div class="demo-shots">
+                <button type="button" data-gallery="0" aria-label="Startseite vergrößern"><img src="assets/huddl-start.webp" alt="Startseite von Huddl mit Demo-Daten" loading="lazy" width="780" height="1688"></button>
+                <button type="button" data-gallery="1" aria-label="Kalender vergrößern"><img src="assets/huddl-kalender.webp" alt="Kalender in Huddl" loading="lazy" width="780" height="1688"></button>
+                <button type="button" data-gallery="2" aria-label="Chat vergrößern"><img src="assets/huddl-chat.webp" alt="Familien-Chat in Huddl" loading="lazy" width="780" height="1688"></button>
+                <button type="button" data-gallery="3" aria-label="Einkaufsliste vergrößern"><img src="assets/huddl-einkauf.webp" alt="Einkaufsliste in Huddl" loading="lazy" width="780" height="1688"></button>
+            </div>
+            <h3>Auszug: Rolle ab 16</h3>
+            <pre><code><span class="c">// Ein Kinderkonto zählt ab 16 automatisch als Erwachsener.</span>
+export function effectiveRole(
+  role: Role, birthday: string | null, today = new Date()
+): Role {
+  if (role === "child" &amp;&amp; birthday &amp;&amp; ageOn(birthday, today) &gt;= ADULT_AGE) {
+    return "adult";
+  }
+  return role;
+}</code></pre>
+            <h3>Auszug: Einmal-Link verbrauchen</h3>
+            <pre><code><span class="c">// Ein Einmal-Link funktioniert genau einmal und nur bis zum Ablauf.</span>
+UPDATE login_tokens SET used_at = now()
+WHERE token_hash = $1 AND used_at IS NULL AND expires_at &gt; now()
+RETURNING person_id</code></pre>
+            <p class="back-bottom"><a href="index.html#projects">← Zurück zum Portfolio</a></p>
+        </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Huddl-Screenshots">
+        <button class="lightbox-close" type="button" aria-label="Schließen">×</button>
+        <button class="lightbox-nav" type="button" data-step="-1" aria-label="Vorheriger Screenshot">‹</button>
+        <img id="lightbox-img" alt="">
+        <button class="lightbox-nav" type="button" data-step="1" aria-label="Nächster Screenshot">›</button>
+        <p class="lightbox-note">Screenshots mit erfundenen Demo-Daten</p>
+    </div>
+
+    <script src="huddl.js?v=20261208"></script>
+</body>
+</html>
