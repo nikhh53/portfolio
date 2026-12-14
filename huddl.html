@@ -6,7 +6,7 @@
     <meta name="description" content="Projektbeschreibung Huddl: private Familien-App mit TypeScript, React und PostgreSQL. Aufbau, Datenbankmodell, Anmeldung mit Passkeys und Rechte.">
     <title>Huddl | Projektbeschreibung | Niklas Bakowsky</title>
     <link rel="stylesheet" href="neu.css?v=20261116">
-    <link rel="stylesheet" href="huddl.css?v=20261208">
+    <link rel="stylesheet" href="projekt.css?v=20261214">
 </head>
 <body>
     <div id="progress"></div>
@@ -196,6 +196,7 @@ export function effectiveRole(
 UPDATE login_tokens SET used_at = now()
 WHERE token_hash = $1 AND used_at IS NULL AND expires_at &gt; now()
 RETURNING person_id</code></pre>
+            <p>Der Quellcode liegt in einem privaten Repository. Auf Anfrage zeige ich ihn gern im Gespräch.</p>
             <p class="back-bottom"><a href="index.html#projects">← Zurück zum Portfolio</a></p>
         </section>
     </main>
@@ -208,6 +209,6 @@ RETURNING person_id</code></pre>
         <p class="lightbox-note">Screenshots mit erfundenen Demo-Daten</p>
     </div>
 
-    <script src="huddl.js?v=20261208"></script>
+    <script src="projekt.js?v=20261214"></script>
 </body>
 </html>

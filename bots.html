@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projektbeschreibung Bots und Web-Plattform: Discord-Bot, Shop, Kundenbereich und Verwaltung mit TypeScript, PostgreSQL und Docker auf eigenem Linux-Server.">
+    <title>Bots &amp; Web-Plattform | Projektbeschreibung | Niklas Bakowsky</title>
+    <link rel="stylesheet" href="neu.css?v=20261116">
+    <link rel="stylesheet" href="projekt.css?v=20261214">
+</head>
+<body>
+    <div id="progress"></div>
+    <div class="orb orb-warm" id="orb-warm"></div>
+    <div class="orb orb-cool" id="orb-cool"></div>
+
+    <nav>
+        <div>
+            <a class="back" href="index.html#projects">← Portfolio</a>
+            <a href="#ziel">Ziel</a>
+            <a href="#funktionen">Funktionen</a>
+            <a href="#architektur">Architektur</a>
+            <a href="#sicherheit">Sicherheit</a>
+            <a href="#loesungen">Lösungen</a>
+        </div>
+    </nav>
+
+    <main class="doc">
+        <header class="doc-head">
+            <div class="label">PROJEKTBESCHREIBUNG</div>
+            <h1>Bots &amp; Web-Plattform</h1>
+            <p class="lead">Software für Discord-Communities: ein Bot für Verifizierung, Tickets und Moderation, dazu eine Website mit Shop, Kundenbereich und Verwaltung. Ich betreibe alles selbst auf einem Linux-Server.</p>
+            <div class="tags"><i>TypeScript</i><i>discord.js</i><i>PostgreSQL</i><i>Docker</i><i>Linux</i></div>
+            <dl class="facts">
+                <div><dt>ROLLE</dt><dd>Ziel, Aufbau, Prüfung und Betrieb</dd></div>
+                <div><dt>STAND</dt><dd>Im Einsatz, selbst betrieben</dd></div>
+                <div><dt>UMFANG</dt><dd>Rund 38.000 Zeilen TypeScript, über 300 automatische Tests</dd></div>
+            </dl>
+        </header>
+
+        <section id="ziel">
+            <div class="label">01 / AUSGANGSPROBLEM UND ZIELSETZUNG</div>
+            <h2>Eine Community, ein System</h2>
+            <p>Discord-Communities, die Produkte verkaufen, brauchen mehrere Dinge zugleich: Moderation, Support, einen Shop und einen Ort, an dem Käufer ihre Produkte wiederfinden. Das liegt meist verstreut auf mehreren Diensten, die nichts voneinander wissen.</p>
+            <p>Ziel war ein System, in dem Discord-Konto, Kauf und Zugriff zusammenhängen: Wer ein Produkt gekauft hat, sieht es im Kundenbereich und bekommt die passende Rolle im Discord, ohne dass jemand etwas von Hand freischaltet.</p>
+        </section>
+
+        <section id="funktionen">
+            <div class="label">02 / KONKRETE FUNKTIONEN</div>
+            <h2>Was das System kann</h2>
+            <h3>Discord-Bot</h3>
+            <ul>
+                <li><b>Verifizierung, Regeln und Willkommen</b> für neue Mitglieder.</li>
+                <li><b>Tickets</b>, die das Team übernehmen und wieder freigeben kann, mit internen Notizen.</li>
+                <li><b>Moderation</b> mit Verwarnungen, Fällen, Einsprüchen und einem Automod mit Wortlisten, die in der Datenbank gepflegt werden.</li>
+                <li><b>Vorschläge, FAQ, Rollen-Panels</b> und <b>Gewinnspiele</b> mit persönlichen Einlösecodes.</li>
+            </ul>
+            <h3>Website</h3>
+            <ul>
+                <li><b>Öffentlicher Shop</b> mit Kategorien, Produktseiten, Warenkorb und Sprachumschaltung (Deutsch und Englisch).</li>
+                <li><b>Kundenbereich</b> nach Anmeldung mit Discord: Produktbibliothek, Versionen, Downloads, Dokumentation, Lieferhinweise und Kontoeinstellungen.</li>
+                <li><b>Verwaltung für das Team:</b> Produkte und Versionen, Veröffentlichungen, Panels, Audit-Log und ein Kanban-Board, das sich bei allen live aktualisiert.</li>
+            </ul>
+        </section>
+
+        <section id="architektur">
+            <div class="label">03 / ARCHITEKTUR UND TECHNOLOGIEN</div>
+            <h2>Zwei Prozesse, eine Datenbank</h2>
+            <figure>
+                <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="Architektur: Browser, Apache, Web-Prozess, Bot-Prozess, PostgreSQL, Discord, Zahlungsanbieter">
+                    <rect x="10" y="30" width="140" height="56" rx="12"/>
+                    <text class="t" x="26" y="55">Browser</text>
+                    <text class="s" x="26" y="73">Shop, Kundenbereich</text>
+                    <rect x="190" y="30" width="120" height="56" rx="12"/>
+                    <text class="t" x="206" y="55">Apache</text>
+                    <text class="s" x="206" y="73">HTTPS, Proxy</text>
+                    <g class="hl">
+                        <rect x="350" y="30" width="150" height="56" rx="12"/>
+                        <text class="t" x="366" y="55">Web-Prozess</text>
+                        <text class="s" x="366" y="73">Node.js, TypeScript</text>
+                    </g>
+                    <rect x="560" y="20" width="190" height="56" rx="12"/>
+                    <text class="t" x="576" y="45">Zahlungsanbieter</text>
+                    <text class="s" x="576" y="63">Webhooks, signiert</text>
+                    <rect x="10" y="170" width="140" height="56" rx="12"/>
+                    <text class="t" x="26" y="195">Discord</text>
+                    <text class="s" x="26" y="213">Community-Server</text>
+                    <g class="hl">
+                        <rect x="350" y="170" width="150" height="56" rx="12"/>
+                        <text class="t" x="366" y="195">Bot-Prozess</text>
+                        <text class="s" x="366" y="213">discord.js</text>
+                    </g>
+                    <rect x="560" y="150" width="190" height="80" rx="12"/>
+                    <text class="t" x="576" y="180">PostgreSQL</text>
+                    <text class="s" x="576" y="200">Migrationen, nur intern</text>
+                    <text class="s" x="576" y="216">nächtliche Sicherung</text>
+                    <line x1="150" y1="58" x2="190" y2="58"/>
+                    <line x1="310" y1="58" x2="350" y2="58"/>
+                    <line x1="560" y1="48" x2="500" y2="48"/>
+                    <line x1="150" y1="198" x2="350" y2="198"/>
+                    <path d="M500 72 H530 V170 H560"/>
+                    <line x1="500" y1="200" x2="560" y2="200"/>
+                </svg>
+                <figcaption>Bot und Web laufen als zwei Container aus demselben Image und teilen sich die Datenbank.</figcaption>
+            </figure>
+            <h3>Aufbau</h3>
+            <p>TypeScript mit Node.js, discord.js für den Bot und ein eigener HTTP-Server für die Website, bewusst ohne großes Framework. Die Datenbank ist PostgreSQL, Änderungen am Schema laufen nur über nummerierte Migrationen. Eingaben prüft Zod, Bilder verarbeitet sharp, Logs schreibt pino.</p>
+            <p>Der Code ist nach Aufgaben gegliedert: Befehle, gemeinsame Bausteine, Datenbankzugriff, Module je Funktion (Tickets, Moderation, Verifizierung und weitere) und der Web-Teil mit eigenen Routern je Bereich. Wohin neuer Code gehört, steht in einer Guideline im Repository.</p>
+            <h3>Betrieb</h3>
+            <p>Docker Compose auf meinem Linux-Server, davor Apache und Cloudflare. Die Container laufen mit schreibgeschütztem Dateisystem. Der Web-Dienst ist nur lokal erreichbar, PostgreSQL gar nicht von außen, und die Firewall lässt nur SSH, HTTP und HTTPS durch. Die Datenbank wird nachts gesichert und verschlüsselt extern abgelegt, die Wiederherstellung habe ich getestet.</p>
+        </section>
+
+        <section id="sicherheit">
+            <div class="label">04 / SICHERHEIT UND RECHTE</div>
+            <h2>Der Server entscheidet</h2>
+            <ul>
+                <li><b>Rechte nur auf dem Server.</b> Staff-Bereich, Kundenbereich und jede geschützte Aktion prüfen ihre Sitzung erneut. Das Ausblenden im Browser ersetzt keine Prüfung.</li>
+                <li><b>Anmeldung mit Discord</b> (OAuth) mit zufälligem, zeitlich begrenztem und einmal nutzbarem State. Cookies sind <code>HttpOnly</code>, <code>Secure</code> und <code>SameSite=Lax</code>. Schreibende Aktionen laufen über <code>POST</code> mit CSRF-Token.</li>
+                <li><b>Zugang nur aus verifizierten Zahlungsereignissen.</b> Ein Redirect aus dem Browser gibt nie Zugriff, Käufe kommen nur über signierte Webhooks. Ist etwas unklar, gilt der Zugriff als nicht erteilt.</li>
+                <li><b>Downloads</b> prüfen bei jedem Abruf, ob die Berechtigung noch aktiv ist.</li>
+                <li><b>Uploads</b> werden nach Größe, Endung und tatsächlicher Dateisignatur geprüft. Den Dateinamen vergibt der Server.</li>
+                <li><b>Datenbank:</b> SQL ist immer parametrisiert. Einlösecodes für Gewinne werden nur als Hash gespeichert.</li>
+                <li><b>Logs</b> enthalten keine Token, Cookies, OAuth-Codes oder vollständigen Schlüssel.</li>
+                <li><b>Rate Limits</b> schützen öffentliche und teure Endpunkte.</li>
+            </ul>
+            <h3>Auszug: Webhook-Signatur prüfen</h3>
+            <pre><code><span class="c">// Konstante Vergleichszeit, damit die Prüfung nichts verrät.</span>
+const expected = `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
+const left = Buffer.from(signature);
+const right = Buffer.from(expected);
+return left.length === right.length &amp;&amp; timingSafeEqual(left, right);</code></pre>
+        </section>
+
+        <section id="loesungen">
+            <div class="label">05 / HERAUSFORDERUNGEN UND LÖSUNGEN</div>
+            <h2>Was schwieriger war als gedacht</h2>
+            <h3>Echte Client-Adresse hinter dem Proxy</h3>
+            <p>Rate Limits brauchen die IP des Besuchers. Im Docker-Netz kommt die Verbindung von Apache aber von der Bridge-Adresse, nicht von <code>127.0.0.1</code>. Der Server vertraut Proxy-Headern deshalb nur, wenn die Verbindung von einer lokalen oder privaten Adresse kommt, und prüft die Adresse im Header selbst auf Gültigkeit.</p>
+            <h3>Kaufen, ohne dass etwas durchrutscht</h3>
+            <p>Ein Browser kann nach dem Bezahlen abbrechen oder doppelt laden. Darum entsteht der Zugriff erst aus dem signierten Ereignis des Zahlungsanbieters und nicht aus der Rückleitung. Der Checkout validiert jede Weiterleitung und gleicht Pakete und Gutscheine ab, bevor ein neuer Versuch startet.</p>
+            <h3>Live-Board ohne WebSocket</h3>
+            <p>Das Kanban-Board aktualisiert sich bei allen Teammitgliedern sofort. Dafür reichen Server-Sent Events. Jede Änderung wird je Feld mit Verlauf gespeichert, sodass nachvollziehbar bleibt, wer was geändert hat.</p>
+            <h3>Bot und Website getrennt aktualisieren</h3>
+            <p>Der Web-Dienst startet über ein eigenes Compose-Profil. So kann ich die Website neu starten, ohne den Bot zu unterbrechen, und umgekehrt.</p>
+            <p>Der Quellcode liegt in einem privaten Repository. Auf Anfrage zeige ich ihn gern im Gespräch.</p>
+            <p class="back-bottom"><a href="index.html#projects">← Zurück zum Portfolio</a></p>
+        </section>
+    </main>
+
+    <script src="projekt.js?v=20261214"></script>
+</body>
+</html>

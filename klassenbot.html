@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projektbeschreibung Klassenbot: Discord-Bot mit Berichtsheft, Erinnerung und Wissensbereich für eine Fachinformatiker-Umschulungsklasse, TypeScript und SQLite.">
+    <title>Klassenbot | Projektbeschreibung | Niklas Bakowsky</title>
+    <link rel="stylesheet" href="neu.css?v=20261116">
+    <link rel="stylesheet" href="projekt.css?v=20261214">
+</head>
+<body>
+    <div id="progress"></div>
+    <div class="orb orb-warm" id="orb-warm"></div>
+    <div class="orb orb-cool" id="orb-cool"></div>
+
+    <nav>
+        <div>
+            <a class="back" href="index.html#projects">← Portfolio</a>
+            <a href="#ziel">Ziel</a>
+            <a href="#funktionen">Funktionen</a>
+            <a href="#architektur">Architektur</a>
+            <a href="#rechte">Rechte</a>
+            <a href="#loesungen">Lösungen</a>
+            <a href="#demo">Beispiele</a>
+        </div>
+    </nav>
+
+    <main class="doc">
+        <header class="doc-head">
+            <div class="label">PROJEKTBESCHREIBUNG</div>
+            <h1>Klassenbot</h1>
+            <p class="lead">Ein Discord-Bot für meine Umschulungsklasse: Er führt das Berichtsheft, erinnert ans Eintragen und stellt Lernstoff bis zur AP2 in einem Wissensforum bereit.</p>
+            <div class="tags"><i>TypeScript</i><i>discord.js</i><i>SQLite</i><i>Docker</i></div>
+            <dl class="facts">
+                <div><dt>ROLLE</dt><dd>Idee, Umsetzung und Betrieb</dd></div>
+                <div><dt>STAND</dt><dd>Im Einsatz in der Klasse</dd></div>
+                <div><dt>UMFANG</dt><dd>149 Wissensartikel, 27 Diagramme, 19 automatische Tests</dd></div>
+            </dl>
+        </header>
+
+        <section id="ziel">
+            <div class="label">01 / AUSGANGSPROBLEM UND ZIELSETZUNG</div>
+            <h2>Berichtsheft und Lernstoff an einem Ort</h2>
+            <p>In der Umschulung führt jeder ein Berichtsheft, und der Stoff liegt über viele Quellen verteilt. Beides wird gern vergessen oder nicht wiedergefunden.</p>
+            <p>Der Bot nimmt dort an, wo die Klasse ohnehin schreibt: auf Discord. Einträge gehen in wenigen Klicks, eine Erinnerung hilft beim Dranbleiben, und der Wissensbereich erklärt Themen kurz, mit Beispiel und Prüfungstipp.</p>
+        </section>
+
+        <section id="funktionen">
+            <div class="label">02 / FUNKTIONSÜBERSICHT</div>
+            <h2>Was der Bot kann</h2>
+            <h3>Berichtsheft</h3>
+            <ul>
+                <li>Eine dauerhafte Übersicht im Kanal zeigt die aktuelle und die letzte Woche.</li>
+                <li><b>Eintragen</b> öffnet ein Formular: Tag aus einem Menü (die letzten Schultage) und was im Unterricht dran war.</li>
+                <li><b>Andere Woche anzeigen</b> zeigt eine ältere Woche nur der Person, die gefragt hat.</li>
+                <li><b>Bearbeiten und Löschen</b> darf nur die Admin-Rolle, auch die eigenen Einträge kann sonst niemand ändern.</li>
+                <li><b>Erinnerung</b> Montag bis Freitag um 15:20 im Kanal, falls für heute noch nichts drinsteht. Sie verschwindet, sobald jemand einträgt, spätestens um 16 Uhr. In den Ferien lässt sie sich abschalten.</li>
+            </ul>
+            <h3>Wissensbereich</h3>
+            <ul>
+                <li>Ein Forum mit einem Beitrag je Artikel, sortiert über neun Tags von Grundlagen und Netzwerk bis WiSo.</li>
+                <li>Jeder Artikel ist eine Markdown-Datei im Repository: kurz erklärt, mit „Warum braucht man das?“, Beispiel und Prüfungstipp.</li>
+                <li><code>/erklär</code> mit Themensuche zeigt einen Artikel nur für die fragende Person, mit Link zum Forum-Beitrag.</li>
+                <li><b>Fehler melden</b> unter jedem Beitrag benachrichtigt die Admin-Rolle.</li>
+                <li>27 Artikel haben ein Diagramm, das ich als SVG zeichne und als PNG anhänge.</li>
+            </ul>
+        </section>
+
+        <section id="architektur">
+            <div class="label">03 / ARCHITEKTUR UND TECHNOLOGIEN</div>
+            <h2>Klein gehalten</h2>
+            <figure>
+                <svg class="diagram" viewBox="0 0 760 210" role="img" aria-label="Architektur: Discord, Bot, SQLite und Artikel-Dateien">
+                    <rect x="10" y="60" width="150" height="70" rx="12"/>
+                    <text class="t" x="26" y="88">Discord</text>
+                    <text class="s" x="26" y="106">Berichtsheft-Kanal</text>
+                    <text class="s" x="26" y="120">Wissens-Forum</text>
+                    <g class="hl">
+                        <rect x="300" y="60" width="170" height="70" rx="12"/>
+                        <text class="t" x="316" y="88">Bot</text>
+                        <text class="s" x="316" y="106">TypeScript, discord.js</text>
+                        <text class="s" x="316" y="120">Minuten-Takt</text>
+                    </g>
+                    <rect x="610" y="10" width="140" height="70" rx="12"/>
+                    <text class="t" x="626" y="38">SQLite</text>
+                    <text class="s" x="626" y="56">entries, settings</text>
+                    <text class="s" x="626" y="70">knowledge_posts</text>
+                    <rect x="610" y="120" width="140" height="70" rx="12"/>
+                    <text class="t" x="626" y="148">wissen/*.md</text>
+                    <text class="s" x="626" y="166">Artikel mit Kopf</text>
+                    <text class="s" x="626" y="180">Bilder als PNG</text>
+                    <line x1="160" y1="85" x2="300" y2="85"/>
+                    <line x1="160" y1="105" x2="300" y2="105"/>
+                    <line x1="470" y1="85" x2="610" y2="55"/>
+                    <line x1="470" y1="105" x2="610" y2="150"/>
+                </svg>
+                <figcaption>Der Bot liest die Artikel beim Start und gleicht das Forum ab. Einträge liegen in SQLite.</figcaption>
+            </figure>
+            <p>Node.js 24 mit TypeScript und genau einer Laufzeit-Abhängigkeit, discord.js. Die Datenbank ist das in Node eingebaute <code>node:sqlite</code>, also ohne zusätzlichen Dienst. Die Oberfläche besteht aus Discords Components v2: Buttons, Auswahlmenüs und Formulare statt reiner Slash-Befehle.</p>
+            <p>Der Bot läuft als eigener Docker-Compose-Stack ohne offenen Port. Die Daten liegen in einem Volume und werden gesichert.</p>
+        </section>
+
+        <section id="rechte">
+            <div class="label">04 / RECHTE UND DATENSCHUTZ</div>
+            <h2>Der Bot liest nicht mit</h2>
+            <ul>
+                <li><b>Keine privilegierten Intents.</b> Der Bot braucht nur den Server-Zugriff und liest keine Nachrichteninhalte.</li>
+                <li><b>Nur für den Klassen-Server.</b> Anfragen von anderen Servern werden abgelehnt.</li>
+                <li><b>Rechte prüft der Bot selbst:</b> Bearbeiten und Löschen nur mit der Admin-Rolle, die Einrichtungsbefehle nur mit „Server verwalten“.</li>
+                <li><b>Keine unnötigen Pings.</b> Erwähnungen in Bot-Nachrichten lösen keine Benachrichtigung aus, nur die Fehlermeldung erwähnt gezielt die Admin-Rolle.</li>
+                <li>Der Bot ist nicht öffentlich einladbar.</li>
+            </ul>
+        </section>
+
+        <section id="loesungen">
+            <div class="label">05 / HERAUSFORDERUNGEN UND LÖSUNGEN</div>
+            <h2>Was schwieriger war als gedacht</h2>
+            <h3>Forum abgleichen, nicht neu posten</h3>
+            <p>Beim Start vergleicht der Bot jeden Artikel über einen Hash aus Titel, Tag, Text und Bildern mit dem gespeicherten Stand. Nur neue oder geänderte Artikel erzeugen oder ändern einen Beitrag. Ändert sich ein Bild, geht der Beitrag neu raus.</p>
+            <h3>Discords Grenzen</h3>
+            <p>Eine Nachricht fasst nur 4000 Zeichen, deshalb ist der Artikeltext auf 3800 begrenzt, und Tabellen zeigt Discord gar nicht an. Ein Test prüft deshalb alle Artikel gegen diese Grenzen. Ein weiterer Test fängt ab, dass nummerierte Listen mit einer anderen Zahl als 1 beginnen, weil Discord ab der ersten Zahl hochzählt.</p>
+            <h3>Erinnerung, die sich selbst aufräumt</h3>
+            <p>Ein Takt prüft jede Minute die Uhrzeit nach deutscher Zeit. Die Erinnerung erscheint nur, wenn für heute nichts eingetragen ist, und wird beim ersten Eintrag oder um 16 Uhr wieder gelöscht, damit der Kanal sauber bleibt.</p>
+            <h3>Eine Abhängigkeit weniger</h3>
+            <p>Für die Daten reicht das eingebaute <code>node:sqlite</code>. Das hält den Bot klein, und es gibt nichts, was extra gepflegt oder abgesichert werden muss.</p>
+        </section>
+
+        <section id="demo">
+            <div class="label">06 / BEISPIELE</div>
+            <h2>So sieht der Wissensbereich aus</h2>
+            <p>Zwei Diagramme aus Artikeln des Wissensforums. Sie lassen sich antippen.</p>
+            <div class="demo-shots wide">
+                <button type="button" data-gallery="0" aria-label="Git-Diagramm vergrößern"><img src="assets/klassenbot-git.webp" alt="Diagramm zu Git: Bereiche und Branches" loading="lazy" width="1950" height="975"></button>
+                <button type="button" data-gallery="1" aria-label="Subnetting-Diagramm vergrößern"><img src="assets/klassenbot-subnetting.webp" alt="Diagramm zum Subnetting" loading="lazy" width="2010" height="915"></button>
+            </div>
+            <h3>Auszug: Kopf eines Artikels</h3>
+            <pre><code>---
+titel: Subnetting (IPv4)
+tag: Netzwerk
+bild: subnetting.png
+---
+<span class="c">**Worum geht's?** …
+**Warum braucht man das?** …
+### Beispiel
+…
+**Prüfungstipp:** …</span></code></pre>
+            <p>Der Quellcode liegt in einem privaten Repository. Auf Anfrage zeige ich ihn gern im Gespräch.</p>
+            <p class="back-bottom"><a href="index.html#projects">← Zurück zum Portfolio</a></p>
+        </section>
+    </main>
+
+    <div class="lightbox wide" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Diagramme aus dem Wissensbereich">
+        <button class="lightbox-close" type="button" aria-label="Schließen">×</button>
+        <button class="lightbox-nav" type="button" data-step="-1" aria-label="Vorheriges Diagramm">‹</button>
+        <img id="lightbox-img" alt="">
+        <button class="lightbox-nav" type="button" data-step="1" aria-label="Nächstes Diagramm">›</button>
+    </div>
+
+    <script src="projekt.js?v=20261214"></script>
+</body>
+</html>
