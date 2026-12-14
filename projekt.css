@@ -1,4 +1,4 @@
-/* Projektseite Huddl: baut auf neu.css (Farben, Navigation, Galerie) auf */
+/* Projektseiten (Huddl, Bots, Klassenbot): bauen auf neu.css (Farben, Navigation, Galerie) auf */
 nav .back {
     margin: 0 auto 0 0;
     font-weight: 600;
@@ -15,7 +15,7 @@ nav .back {
 }
 
 .doc-head h1 {
-    font-size: clamp(64px,14vw,170px);
+    font-size: clamp(56px,11vw,130px);
     line-height: .9;
     letter-spacing: -.05em;
     font-weight: 900;
@@ -239,4 +239,26 @@ nav .back {
     .diagram {
         min-width: 620px;
     }
+}
+
+.demo-shots.wide {
+    grid-template-columns: repeat(2,1fr);
+}
+
+.demo-shots.wide img {
+    background: #fff;
+}
+
+.lightbox.wide img {
+    max-width: min(88vw,1100px);
+}
+
+@media(max-width:800px) {
+    .demo-shots.wide {
+        grid-template-columns: 1fr;
+    }
+}
+
+.doc pre + p {
+    margin-top: 4vh;
 }
